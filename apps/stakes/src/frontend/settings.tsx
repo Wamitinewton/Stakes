@@ -228,8 +228,7 @@ const DemoData = ({ view, onChanged }: { view: SettingsView; onChanged: () => vo
       )}
       {loaded && (
         <Text size="small">
-          Link the goal "Reduce enterprise churn" to PAY-142 to complete the story: Atlassian goals
-          can only be created by a person.
+          {`Link the goal "Reduce enterprise churn" to ${status.keyMap['PAY-142'] ?? 'PAY-142'} to complete the story: Atlassian goals can only be created by a person.`}
         </Text>
       )}
       <ButtonGroup>
