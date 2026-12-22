@@ -10,6 +10,8 @@ Stakes is an Atlassian Forge app that scores every Jira work item by the busines
 
 Built for Codegeist 2026 on Forge, Teamwork Graph, Rovo, Forge LLMs and MCP.
 
+**[Install Stakes on your Atlassian site][install]**
+
 ## What it does
 
 ### See the stakes
@@ -55,7 +57,7 @@ Stakes Analyst, a Rovo agent, answers questions like "What is Kilima Freight wai
 
 You need an Atlassian site where you're an organization admin. A Forge demo site (`forge site provision`) works well because it includes Rovo.
 
-1. **Install Stakes** with the installation link on our Devpost page and approve the requested scopes. Confluence is optional.
+1. **[Install Stakes][install]** on your site and approve the requested scopes. Confluence is optional.
 2. **Create two empty projects**: a Jira Scrum project with the key `PAY` and a Jira Service Management project with the key `HELP`.
 3. **Load the demo company.** Open **Apps → Stakes settings → Data**, choose `PAY` and `HELP`, click **Load demo data** and keep the page open for about a minute. This adds a fictional company, Orbit Pay, with 25 issues, 15 support requests, 8 customers, 12 deals, a release, two sprints and 30 days of score history. Everything it creates is labelled `stakes-demo`, and **Remove demo data** takes it all away again.
 4. **Open PAY → Stakes.** The CSV export bug at the top of the backlog is a silent fire. Open it to see the score, the six signals and the evidence behind them.
@@ -138,3 +140,5 @@ Built by [Newton Wamiti](https://github.com/Wamitinewton) and [Ian Dancan](https
 ## Licence
 
 [MIT](LICENSE)
+
+[install]: https://developer.atlassian.com/console/install/f756c1f8-9daa-4487-8fd6-b441969bae13?signature=AYABeE3XzqFZDylnxJdUVl1g12MAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbLb5dlVjDY8onxd441Yj1QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGZRigUoTBvDCUbptQIBEIA7oDvmEZyP15pYuNd1MiMB0X04C%2BaXN4wq%2BpkVlkiLTcX2OA5tUoQ2zjAzKq6r7JFqEDiyhWg%2FdeLleswAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGkfvuMFneQRM0sXymrFWHoAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM9LvZ8Hw4%2B6Gx0dyVAgEQgDuLQglQ6d%2F%2BCqDoJUVDFGlhwP9VNLj8XFxp%2BJGrgfWMyYIqFYXo6yZK1dPhjZiBT6nGvlujkN6JVW8GWgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUHBlOtwXCmWtVi9OLwYBiMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAykMVXWKRFqmLhGEP8CARCAO%2Bu7pFpplw1Fp%2BVKCrdlx%2FzS77QxiqMVtDEoLzu%2BAQIubqr3TsVXVqnBkiDipkC6W4NOzI0ENZiiSUmrAgAAAAAMAAAQAAAAAAAAAAAAAAAAAEkIEQq0OatDLVKaaorNezH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADIAOysXmoHmX%2F85vSoOzxV79fAdgLeBJTDJMwjQRa%2F1wFuNqw2Xbyy%2FYdkA1F5COZ2wh8WPi%2FPSYQrXJv5eGcsDGo4%3D&product=jira&product=confluence
