@@ -80,8 +80,9 @@ jobs:
             printf '%s\n' "$output"
             echo "::endgroup::"
             if [ "$status" -ne 0 ]; then
+              # Newer CLIs put an error code before the message ("Error: [NOT_LOGGED_IN] Not logged in.").
               case "$output" in
-                *"Error: Not logged in."*)
+                *"Not logged in."*)
                   echo "::notice::$app passed local manifest validation; authenticated lint requires Forge credentials"
                   ;;
                 *)
