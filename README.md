@@ -82,7 +82,7 @@ The score is plain, deterministic arithmetic. AI never calculates or changes it.
 Revenue, support, reach and conversation are log-scaled against the project's own 95th percentile, so a project of small deals doesn't make everything look urgent. The six normalised signals then go into one weighted sum:
 
 $$
-\text{Score} = \operatorname{round}\left(100 \sum_{k} w_k\, n_k\right), \qquad \sum_k w_k = 1
+\text{Score} = \mathrm{round}\left(100 \sum_{k} w_k n_k\right), \qquad \sum_{k} w_k = 1
 $$
 
 Admins can change the weights. The full specification, including a worked example, is in [`docs/scoring.md`](docs/scoring.md).
