@@ -84,7 +84,9 @@ export function buildPrompt(req: WriteRequest): BuiltPrompt {
     system: PROMPT_TEXT.system,
     user,
     maxTokens: spec.maxTokens,
-    stripCitations: req.purpose === 'customer',
+    // Only the panel summary turns citations into links; every other text is posted as
+    // plain prose to Jira, Confluence or a customer, where raw evidence ids are noise.
+    stripCitations: req.purpose !== 'summary',
   };
 }
 

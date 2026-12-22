@@ -17,6 +17,7 @@ import PriorityConfirmation from './components/PriorityConfirmation';
 import RowDrawer from './components/RowDrawer';
 import Releases from './Releases';
 import { batchesOf20, mergeRows } from './lib/backlog';
+import { projectKeyFromContext } from './lib/context';
 import {
   DEFAULT_SORT,
   EMPTY_FILTERS,
@@ -268,12 +269,10 @@ export default function App() {
     void view
       .getContext()
       .then((context) => {
-        const extension = (context as { extensionContext?: { projectKey?: unknown } })
-          .extensionContext;
-        if (typeof extension?.projectKey !== 'string') {
+        const key = projectKeyFromContext(context);
+        if (key === null) {
           throw new Error('Open Stakes from a Jira project page');
         }
-        const key = extension.projectKey as ProjectKey;
         setProjectKey(key);
         return load(key);
       })

@@ -164,6 +164,13 @@ describe('buildPrompt', () => {
     expect(p.user).toContain('at most 150 words');
   });
 
+  it('strips citations from every text posted outside the panel', () => {
+    for (const purpose of ['customer', 'ship-internal', 'digest'] as const) {
+      expect(buildPrompt({ ...base, purpose }).stripCitations).toBe(true);
+    }
+    expect(buildPrompt({ ...base, purpose: 'summary' }).stripCitations).toBe(false);
+  });
+
   it('caps the issue summary at 200 characters', () => {
     const p = buildPrompt({
       ...base,

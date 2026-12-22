@@ -1,0 +1,15 @@
+/* The iframe starts with the browser's serif default; match Jira's own text. */
+body {
+  margin: 0;
+  font-family: var(
+    --ds-font-family-body,
+    ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Ubuntu,
+    'Helvetica Neue',
+    sans-serif
+  );
+  color: var(--ds-text, #172b4d);
+}
