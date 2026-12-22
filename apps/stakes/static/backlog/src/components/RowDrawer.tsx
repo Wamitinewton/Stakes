@@ -12,6 +12,7 @@ import {
 } from '@stakes/contracts';
 import Dialog from './Dialog';
 import { call } from '../lib/resolver';
+import { summaryParts } from '../lib/summary';
 
 const CONFIDENCE = { high: 'High confidence', medium: 'Medium confidence', low: 'Low confidence' };
 const BADGE_LABEL = {
@@ -137,7 +138,25 @@ export default function RowDrawer({ issueKey, summary, onClose, onApply }: RowDr
 
             <section>
               <h3>Why it matters</h3>
-              <p>{panel.summary.text}</p>
+              <p>
+                {summaryParts(panel.summary.text, panel.evidence).map((part, i) =>
+                  part.kind === 'text' ? (
+                    <span key={i}>{part.text}</span>
+                  ) : (
+                    <sup key={i}>
+                      <a
+                        href={part.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        title={part.title}
+                        style={{ color: token('color.link') }}
+                      >
+                        [{part.n}]
+                      </a>
+                    </sup>
+                  ),
+                )}
+              </p>
               <small style={{ color: token('color.text.subtle') }}>
                 Summary from {panel.summary.sourceCount} evidence items
               </small>
