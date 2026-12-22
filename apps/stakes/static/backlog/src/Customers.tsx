@@ -1,4 +1,5 @@
-import { useCallback, useState, type FormEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { requestJira } from '@forge/bridge';
 import Button from '@atlaskit/button';
 import DynamicTable from '@atlaskit/dynamic-table';
 import { token } from '@atlaskit/tokens';
@@ -28,15 +29,36 @@ function Stat({ label, value }: { label: string; value: ReactNode }) {
   );
 }
 
+// The mirror stores owners as account ids; show the person's name, never the raw id.
+function useDisplayName(accountId: string | null | undefined): string | null {
+  const [name, setName] = useState<string | null>(null);
+  useEffect(() => {
+    setName(null);
+    if (!accountId) return;
+    let live = true;
+    requestJira(`/rest/api/3/user?accountId=${encodeURIComponent(accountId)}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((user: { displayName?: string } | null) => {
+        if (live) setName(user?.displayName ?? null);
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [accountId]);
+  return name;
+}
+
 function Exposure({ customer }: { customer: CustomerView }) {
   const issues = rankCustomerIssues(customer.issues);
+  const owner = useDisplayName(customer.ownerAccountId);
   return (
     <div style={{ display: 'grid', gap: 16 }}>
       <div>
         <h2 style={{ marginBottom: 4 }}>{customer.name}</h2>
         <div style={{ color: token('color.text.subtle') }}>
-          {formatTier(customer.tier)} · {customer.id} · Owner:{' '}
-          {customer.ownerAccountId ?? 'Unassigned'}
+          {formatTier(customer.tier)} · {customer.id}
+          {customer.ownerAccountId ? ` · Owner: ${owner ?? '…'}` : ' · Unassigned'}
         </div>
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
