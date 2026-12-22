@@ -6,6 +6,7 @@ import ForgeReconciler, {
   EmptyState,
   Heading,
   Inline,
+  LineChart,
   Link,
   Lozenge,
   Modal,
@@ -44,7 +45,7 @@ import {
   type ScoreHistory,
   type SignalKey,
 } from '@stakes/contracts';
-import { historyChange, sparklinePoints } from './history';
+import { historyChange } from './history';
 import {
   VISIBILITY_LABEL,
   bannerText,
@@ -211,8 +212,6 @@ const Customers = ({ view }: { view: PanelView }) => {
 
 const History = ({ history }: { history: ScoreHistory | null }) => {
   if (!history || history.points.length === 0) return null;
-  const first = history.points[0]!.score;
-  const last = history.points.at(-1)!.score;
   const change = historyChange(history.points);
   return (
     <Stack space="space.100">
@@ -220,21 +219,14 @@ const History = ({ history }: { history: ScoreHistory | null }) => {
         <Heading size="small">Score history</Heading>
         <Text size="small">{`${change >= 0 ? '+' : ''}${change} in 30 days`}</Text>
       </Inline>
-      <svg
-        viewBox="0 0 240 48"
-        width="100%"
-        height="48"
-        preserveAspectRatio="none"
-        role="img"
-        aria-label={`Stakes Score changed from ${first} to ${last} over ${history.points.length} days`}
-      >
-        <polyline
-          points={sparklinePoints(history.points)}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        />
-      </svg>
+      <LineChart
+        data={history.points.map((point) => ({ date: point.date, score: point.score }))}
+        xAccessor="date"
+        yAccessor="score"
+        height={160}
+        showBorder={false}
+        hideMenu
+      />
     </Stack>
   );
 };
