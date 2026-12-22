@@ -1,6 +1,8 @@
-# Stakes
+<p align="center">
+  <img src="docs/images/banner.png" alt="Stakes: know what's riding on every work item" width="720">
+</p>
 
-**Know what's riding on every work item.**
+# Stakes
 
 Your backlog says Low. Your customers say otherwise.
 
